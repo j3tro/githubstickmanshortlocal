@@ -7,7 +7,9 @@ The full pipeline is the skill in `.claude/skills/stickman-short/SKILL.md` (read
 owner's Windows PC; on this Linux machine apply the overrides below. Where they conflict, this file wins.
 
 ## Owner's standing rules (always)
-1. **Topic:** pick a random true-history story (funny / ironic / unbelievable) that is NOT in `done_topics.txt`.
+1. **Topic:** pick a random true-history story (funny / ironic / unbelievable) that has not been done. Up to 3 runs a day
+   share this repo, so first run `git fetch origin` and treat as taken every title in `done_topics.txt` on `origin/main`
+   AND every `videos/*/` folder on any `origin/video/*` branch (`git branch -r` + `git ls-tree -d --name-only <branch> videos/`).
    Write a shortlist of ~10 candidates, pick one with python `random.choice`, then fact-check it with a web search.
 2. **Format:** 9:16, 1080×1920, 30 fps, about 1 minute (~140–150 words). Don't ask.
 3. **Script:** open with a gripping hook (the shocking fact first, reveal held back), then setting → escalation →
@@ -42,6 +44,7 @@ owner's Windows PC; on this Linux machine apply the overrides below. Where they 
    (GitHub rejects files over 100 MB).
 2. Copy to `videos/<slug>/`: the mp4, `thumbnail.jpg`, all 4 thumbnail options (`thumbs/`), `UPLOAD.md`, `script.txt`.
 3. Add the title as a new line in `done_topics.txt`.
-4. Commit ("Add short: <Title>") and push your branch. If `gh auth status` works, also run
+4. Commit ("Add short: <Title>"). Push to `main` (`git pull --rebase origin main` then `git push origin HEAD:main`);
+   if pushing to main is refused, push to a branch named `video/<slug>` instead. If `gh auth status` works, also run
    `gh release create <slug> videos/<slug>/*.mp4 videos/<slug>/thumbnail.jpg videos/<slug>/UPLOAD.md --title "<Title>" --notes-file videos/<slug>/UPLOAD.md`.
 5. Finish with a short report: topic, title, length, which thumbnail was picked, QA results, anything unconfirmed.
