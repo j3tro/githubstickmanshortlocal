@@ -15,7 +15,7 @@ const server = http.createServer((req, res) => {
   if (!p.startsWith(root) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); res.end(); return; }
   res.writeHead(200, { "Content-Type": types[path.extname(p)] || "application/octet-stream" }); fs.createReadStream(p).pipe(res);
 }).listen(0);
-const browser = await chromium.launch({ headless: true, args: [...(process.platform === "win32" ? ["--use-angle=d3d11", "--enable-gpu"] : ["--use-angle=swiftshader", "--use-gl=angle"]), "--ignore-gpu-blocklist", "--enable-unsafe-swiftshader"] });
+const browser = await chromium.launch({ executablePath: process.env.PW_CHROME || (fs.existsSync("/opt/pw-browsers/chromium") ? "/opt/pw-browsers/chromium" : undefined), headless: true, args: [...(process.platform === "win32" ? ["--use-angle=d3d11", "--enable-gpu"] : ["--use-angle=swiftshader", "--use-gl=angle"]), "--ignore-gpu-blocklist", "--enable-unsafe-swiftshader"] });
 const page = await browser.newPage({ viewport: { width: 270, height: 480 } });
 page.on("pageerror", (e) => console.log("[pageerror]", e.message));
 await page.goto(`http://localhost:${server.address().port}/web/index.html?scale=0.25`);

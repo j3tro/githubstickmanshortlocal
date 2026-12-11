@@ -35,7 +35,7 @@ const server = http.createServer((req, res) => {
 }).listen(0);
 const port = server.address().port;
 
-const browser = await chromium.launch({
+const browser = await chromium.launch({ executablePath: process.env.PW_CHROME || (fs.existsSync("/opt/pw-browsers/chromium") ? "/opt/pw-browsers/chromium" : undefined),
   headless: true,
   args: [...(process.platform === "win32" ? ["--use-angle=d3d11", "--enable-gpu"] : ["--use-angle=swiftshader", "--use-gl=angle"]), "--ignore-gpu-blocklist", "--enable-unsafe-swiftshader", "--disable-gpu-sandbox"],
 });
